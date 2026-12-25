@@ -159,7 +159,7 @@
       if (j.estado === "beta") {
         h += '<ol class="pasos">';
         h += "<li><div><b>Join the testers group</b><span>One tap with your Google account.</span><br>" + enlace(j.grupo, "Join the group", "principal", "grupo", j.id) + "</div></li>";
-        h += "<li><div><b>Become a tester</b><span>Open the beta page and tap “Become a tester”.</span><br>" + enlace(j.prueba, "Open the beta page", "", "prueba", j.id) + "</div></li>";
+        h += "<li><div><b>Become a tester</b><span>Open the beta page and tap “Become a tester”. If it says “App not available”, join the group first with the same Google account you use on your phone, wait a minute and try again.</span><br>" + enlace(j.prueba, "Open the beta page", "", "prueba", j.id) + "</div></li>";
         h += "<li><div><b>Install from Google Play</b><span>It shows up in Play as a normal app. It can take a few minutes.</span><br>" + enlace(j.play, "Get it on Google Play", "", "play", j.id, "play") + "</div></li>";
         h += "</ol>";
       } else if (j.estado === "publicado") {
