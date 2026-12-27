@@ -23,7 +23,7 @@
       "fecha_testers": "2026-12-27",
       "admite_testers": true,
       "aviso_en": "We have our 12 testers and Google's 14-day test is running. Public release expected in mid-January.",
-      "aviso_es": "Ya tenemos los 12 testers y está en marcha la prueba de 14 días de Google. Se publicará hacia mediados de enero.",
+      "aviso_es": "Ya tenemos los 12 testers y está en marcha la prueba de 14 días de Google. Si todo va bien, se publicará hacia mediados de enero.",
       "imagen": "war-tides.webp",
       "icono": "war-tides-icon.webp",
       "prueba": "https://play.google.com/apps/testing/studio.zenit.wartides",

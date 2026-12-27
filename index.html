@@ -206,7 +206,7 @@
   <footer class="wrap" id="seguir">
     <div class="fila" id="redes-pie"></div>
     <div class="fila" id="privacidad"></div>
-    <div>© <span id="anio"></span> Zenit Ztudio · <a href="https://www.instagram.com/zenitztudio/" target="_blank" rel="noopener" data-t="contacto">Contact us on Instagram</a></div>
+    <div>© <span id="anio"></span> Zenit Ztudio · <a href="https://www.instagram.com/zenitztudio/" target="_blank" rel="noopener" data-t="contacto">Contact us on Instagram</a> · <a href="mailto:mikeljka@gmail.com">Email</a></div>
   </footer>
 
   <script>
@@ -234,7 +234,7 @@
       ["Play dice «Aplicación no disponible» o no sale «Convertirse en tester»", "<p>1) Comprueba que te uniste al grupo con <b>la misma cuenta de Google</b> que la de Play Store (si tienes varias cuentas en el móvil, cámbiala en Play). 2) Espera 5-10 minutos: Google tarda un poco en darte acceso. 3) Vuelve a pulsar «Hacerme tester» en el juego.</p>"],
       ["Ya me he unido al grupo, ¿y ahora qué?", "<p>Vuelve a esta página, pulsa «Hacerme tester» en el juego que quieras (paso 3) y descárgalo desde Play (paso 4). El grupo solo es la llave: dentro no hay que hacer nada.</p>"],
       ["¿Hay versión para iPhone?", "<p>De momento no. Nuestros juegos son solo para Android. Si eso cambia, lo diremos en nuestras redes.</p>"],
-      ["¿Cuándo sale para todo el mundo?", "<p>Google pide 12 testers jugando durante 14 días antes de poder publicar un juego. War Tides ya los tiene y saldrá hacia mediados de enero. Los demás saldrán cuando lleguen a 12 testers y cumplan sus 14 días: cada tester cuenta.</p>"],
+      ["¿Cuándo sale para todo el mundo?", "<p>Google pide 12 testers jugando durante 14 días antes de poder publicar un juego. War Tides ya los tiene y, si todo va bien, saldrá hacia mediados de enero. Los demás saldrán cuando lleguen a 12 testers y cumplan sus 14 días: cada tester cuenta.</p>"],
       ["¿Cómo se llama el juego del vídeo?", "<p>El de barcos es <a href=\"#war-tides\">War Tides</a>, el medieval de castillos es <a href=\"#frontera\">Frontera</a>, el de supervivientes en el páramo es <a href=\"#rustfall\">Rustfall</a>, el del desguace es <a href=\"#scrap-empire\">Scrap Empire</a> y el de las hormigas es <a href=\"#ant-plague\">Ant Plague</a>.</p>"],
       ["¿Es gratis? ¿Tengo que hacer algo?", "<p>Es gratis y no hay que pagar nada para entrar. Solo tienes que dejarlo instalado 14 días. Si encuentras un fallo o tienes una idea, cuéntanoslo en los comentarios o por Instagram.</p>"],
       ["¿Puedo salirme de la beta?", "<p>Sí, cuando quieras, desde la misma página de la beta («Abandonar el programa»). Si puedes, espera a los 14 días: nos ayuda a publicar el juego.</p>"]
@@ -510,7 +510,11 @@
       if (/Android/i.test(ua)) {
         var ch = document.getElementById("abrir-chrome");
         ch.hidden = false;
-        ch.href = "intent://" + location.host + location.pathname + location.search + location.hash + "#Intent;scheme=https;package=com.android.chrome;end";
+        // Sin "#" dentro del intent: el juego pedido viaja como ?juego= para no confundir a Chrome con dos fragmentos.
+        var qs = new URLSearchParams(location.search);
+        if (juegoPedido && !qs.get("juego") && ["como", "faq", "seguir", "juegos-t"].indexOf(juegoPedido) < 0) qs.set("juego", juegoPedido);
+        var q = qs.toString();
+        ch.href = "intent://" + location.host + location.pathname + (q ? "?" + q : "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href.split("#")[0]) + ";end";
       }
     }
 
